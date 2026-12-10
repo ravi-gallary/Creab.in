@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CREAB INDIA — Something Amazing Is Coming | Official Launch</title>
+
+  <!-- Google Fonts: Playfair Display & Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Three.js (r128) for Real-Time Interactive 3D Hero Sculpture -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#F6F0E5',
+            terracotta: '#C96742',
+            'terracotta-dark': '#B35532',
+            charcoal: '#302B27',
+            sage: '#82947B',
+            'sage-soft': '#DCE3D8',
+            card: '#FFFDF8',
+            muted: '#82786F',
+            obsidian: '#0B0B0B',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Poppins"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'editorial': '0 20px 50px -15px rgba(48, 43, 39, 0.08), 0 4px 16px -4px rgba(48, 43, 39, 0.04)',
+            'editorial-hover': '0 28px 60px -15px rgba(201, 103, 66, 0.14), 0 8px 24px -6px rgba(48, 43, 39, 0.06)',
+            'clay': 'inset 0 2px 4px rgba(255, 255, 255, 0.9), 0 12px 24px -8px rgba(48, 43, 39, 0.10)',
+            'logo-badge': '0 14px 34px -8px rgba(11, 11, 11, 0.28), 0 4px 12px rgba(201, 103, 66, 0.14)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-cream: #F6F0E5;
+      --terracotta: #C96742;
+      --dark-text: #302B27;
+      --sage: #82947B;
+      --card-bg: #FFFDF8;
+      --secondary-text: #82786F;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-cream);
+      color: var(--dark-text);
+      font-family: 'Poppins', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Paper Grain Texture Overlay */
+    .paper-grain {
+      background-image: radial-gradient(rgba(48, 43, 39, 0.035) 1px, transparent 0);
+      background-size: 24px 24px;
+    }
+
+    /* Organic Soft Pastel Background Blobs */
+    .blob-sage {
+      background: radial-gradient(circle at 40% 40%, rgba(130, 148, 123, 0.22), rgba(130, 148, 123, 0.02) 70%);
+      filter: blur(48px);
+    }
+
+    .blob-terracotta {
+      background: radial-gradient(circle at 50% 50%, rgba(201, 103, 66, 0.16), rgba(201, 103, 66, 0.01) 70%);
+      filter: blur(56px);
+    }
+
+    /* Editorial Card Styling */
+    .creab-card {
+      background-color: #FFFDF8;
+      border: 1px solid rgba(48, 43, 39, 0.06);
+      border-radius: 28px;
+      box-shadow: 0 20px 50px -15px rgba(48, 43, 39, 0.07), 0 4px 16px -4px rgba(48, 43, 39, 0.03);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease;
+    }
+
+    .creab-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 60px -15px rgba(201, 103, 66, 0.13), 0 10px 24px -6px rgba(48, 43, 39, 0.06);
+      border-color: rgba(201, 103, 66, 0.18);
+    }
+
+    /* Official Logo Obsidian Medallion Container */
+    .logo-medallion {
+      background: linear-gradient(145deg, #11100F 0%, #070707 100%);
+      border: 1px solid rgba(255, 253, 248, 0.14);
+      box-shadow:
+        0 16px 36px -10px rgba(11, 11, 11, 0.34),
+        0 0 0 4px rgba(255, 253, 248, 0.72),
+        0 0 0 5px rgba(201, 103, 66, 0.16);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .logo-medallion:hover {
+      transform: translateY(-2px) scale(1.015);
+      box-shadow:
+        0 20px 42px -10px rgba(11, 11, 11, 0.38),
+        0 0 0 4px rgba(255, 253, 248, 0.85),
+        0 0 0 6px rgba(201, 103, 66, 0.25);
+    }
+
+    /* 3D Split-Flap Countdown Tile */
+    .flip-unit {
+      background: linear-gradient(180deg, #FFFDF8 0%, #F7F1E7 100%);
+      border: 1px solid rgba(48, 43, 39, 0.09);
+      border-radius: 22px;
+      box-shadow:
+        0 14px 28px -10px rgba(48, 43, 39, 0.11),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95),
+        inset 0 -3px 6px rgba(48, 43, 39, 0.05);
+      position: relative;
+      overflow: hidden;
+      perspective: 600px;
+    }
+
+    .flip-unit::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1.5px;
+      background: linear-gradient(90deg, rgba(48, 43, 39, 0.03), rgba(48, 43, 39, 0.12), rgba(48, 43, 39, 0.03));
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    /* Side Hinges on Flip Clock */
+    .flip-hinge-left,
+    .flip-hinge-right {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 5px;
+      height: 12px;
+      background: #E5DDD0;
+      border: 1px solid rgba(48, 43, 39, 0.12);
+      z-index: 2;
+    }
+
+    .flip-hinge-left {
+      left: 0;
+      border-radius: 0 4px 4px 0;
+    }
+
+    .flip-hinge-right {
+      right: 0;
+      border-radius: 4px 0 0 4px;
+    }
+
+    .digit-value {
+      display: inline-block;
+      transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
+    }
+
+    .digit-flip {
+      animation: flipPulse 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes flipPulse {
+      0% {
+        transform: rotateX(-55deg) scale(0.94);
+        opacity: 0.45;
+      }
+      60% {
+        transform: rotateX(10deg) scale(1.02);
+        opacity: 1;
+      }
+      100% {
+        transform: rotateX(0deg) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* Clay / Matte 3D Icon Pedestal */
+    .clay-pedestal {
+      background: linear-gradient(145deg, #F8F3EA 0%, #EFE7DA 100%);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 2px 5px rgba(255, 255, 255, 0.95),
+        0 12px 24px -8px rgba(48, 43, 39, 0.10);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .group:hover .clay-pedestal {
+      transform: translateY(-4px) scale(1.04);
+    }
+
+    /* Floating Ambient Keyframes */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-10px) rotate(2deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(8px) rotate(-2.5deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 7s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 8.5s ease-in-out infinite;
+    }
+
+    /* Entrance & Scroll Reveal Animations */
+    .reveal-up {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-up.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hero Canvas Container */
+    #hero-3d-wrapper {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      cursor: grab;
+      touch-action: pan-y;
+    }
+
+    #hero-3d-wrapper:active {
+      cursor: grabbing;
+    }
+
+    @media (min-width: 640px) {
+      #hero-3d-wrapper {
+        height: 410px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      #hero-3d-wrapper {
+        height: 450px;
+      }
+    }
+
+    #hero-3d-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body class="paper-grain selection:bg-terracotta selection:text-card relative">
+
+  <!-- Ambient Soft Pastel Background Blobs with Subtle Parallax -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div id="parallax-blob-1" class="blob-sage absolute -top-24 -right-24 w-[380px] h-[380px] sm:w-[540px] sm:h-[540px] rounded-full"></div>
+    <div id="parallax-blob-2" class="blob-terracotta absolute top-[34%] -left-32 w-[360px] h-[360px] sm:w-[520px] sm:h-[520px] rounded-full"></div>
+    <div id="parallax-blob-3" class="blob-sage absolute bottom-10 right-[8%] w-[320px] h-[320px] sm:w-[460px] sm:h-[460px] rounded-full"></div>
+  </div>
+
+  <!-- Decorative Floating 3D Clay Micro-Accents -->
+  <div aria-hidden="true" class="pointer-events-none hidden md:block">
+    <!-- Top Left Tactile Terracotta Sphere -->
+    <div class="animate-float-slow fixed top-36 left-[6%] w-7 h-7 rounded-full opacity-80 -z-10"
+         style="background: radial-gradient(circle at 32% 30%, #E38B68, #C96742 65%, #9B4727 100%); box-shadow: 0 10px 20px rgba(201, 103, 66, 0.22);"></div>
+    <!-- Mid Right Sage Pebble -->
+    <div class="animate-float-reverse fixed top-[48%] right-[5%] w-9 h-6 rounded-full opacity-75 -z-10"
+         style="background: radial-gradient(circle at 35% 30%, #A6B89E, #82947B 70%, #63735D 100%); box-shadow: 0 10px 20px rgba(130, 148, 123, 0.22);"></div>
+  </div>
+
+  <!-- =========================================================
+       1. HEADER & HERO SECTION — CREAB INDIA
+  ========================================================== -->
+  <header class="w-full pt-6 sm:pt-9 pb-2 px-4 sm:px-6 lg:px-8 relative z-20">
+    <div class="max-w-6xl mx-auto flex flex-col items-center justify-center">
+      <!-- Official Creab India Logo in Sleek Obsidian Medallion (Preserves Original Logo 100% Unaltered) -->
+      <a href="#" aria-label="CREAB INDIA Home" class="logo-medallion inline-flex items-center justify-center px-5 py-2.5 sm:px-7 sm:py-3 rounded-2xl sm:rounded-[22px] reveal-up is-visible">
+        <img
+          src="1000017309.png"
+          alt="Creab India Official Logo"
+          class="h-11 sm:h-14 md:h-16 w-auto object-contain select-none"
+          onerror="this.onerror=null; this.src='https://placehold.co/240x84/0B0B0B/FFFDF8?text=Creab+INDIA';"
+        />
+      </a>
+    </div>
+  </header>
+
+  <main class="w-full overflow-hidden">
+    <!-- Hero Editorial + 3D Collaboration Sculpture Section -->
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-12 sm:pb-16 lg:pb-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+        <!-- Left / Top Editorial Typography Column -->
+        <div class="lg:col-span-6 text-center lg:text-left flex flex-col items-center lg:items-start reveal-up is-visible">
+          <!-- Subtle Editorial Pill Tag -->
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-card border border-charcoal/10 shadow-sm mb-5 sm:mb-6">
+            <span class="w-2 h-2 rounded-full bg-terracotta animate-pulse"></span>
+            <span class="text-[11px] sm:text-xs font-semibold tracking-[0.14em] uppercase text-charcoal/80">CREAB INDIA • OFFICIAL LAUNCH</span>
+          </div>
+
+          <!-- Main Heading -->
+          <h1 class="font-serif font-bold text-charcoal text-[2.45rem] leading-[1.12] sm:text-5xl lg:text-[3.65rem] lg:leading-[1.1] tracking-tight mb-4 sm:mb-5">
+            Something Amazing<br />
+            <span class="italic font-semibold text-terracotta">Is Coming.</span>
+          </h1>
+
+          <!-- Subtitle -->
+          <p class="font-sans font-semibold text-base sm:text-lg lg:text-xl text-charcoal/90 leading-snug mb-3.5 max-w-xl">
+            India's Creator &amp; Business Collaboration Platform.
+          </p>
+
+          <!-- Supporting Text -->
+          <p class="font-sans font-normal text-sm sm:text-base text-muted leading-relaxed max-w-lg mb-7 sm:mb-8">
+            Bringing creators and businesses together to create opportunities, collaborate and grow.
+          </p>
+
+          <!-- Quick Anchor Actions -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 w-full sm:w-auto">
+            <a href="#countdown-section"
+               class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-terracotta hover:bg-terracotta-dark text-card font-medium text-sm sm:text-[15px] shadow-md hover:shadow-lg transition-all duration-300 active:scale-[0.98]">
+              <span>View Launch Countdown</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+            <a href="#contact-section"
+               class="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-card hover:bg-white text-charcoal border border-charcoal/10 font-medium text-sm sm:text-[15px] shadow-sm hover:shadow transition-all duration-300">
+              Get in Touch
+            </a>
+          </div>
+        </div>
+
+        <!-- Right / Bottom Interactive 3D Studio Collaboration Scene -->
+        <div class="lg:col-span-6 reveal-up is-visible" style="transition-delay: 120ms;">
+          <div class="relative rounded-[32px] p-3 sm:p-4 bg-gradient-to-br from-[#FFFDF8] via-[#FAF4EA] to-[#EFE6D8] border border-charcoal/[0.07] shadow-editorial">
+            <!-- Warm Terracotta Studio Arch Backdrop (Echoing Reference Card Palette) -->
+            <div class="relative rounded-[24px] overflow-hidden bg-gradient-to-b from-[#F4ECE0] via-[#EFE5D5] to-[#E6DAC7] border border-white/80">
+              <!-- Subtle Studio Lighting Halo -->
+              <div aria-hidden="true" class="absolute inset-0 pointer-events-none"
+                   style="background: radial-gradient(circle at 50% 42%, rgba(255, 253, 248, 0.85) 0%, rgba(201, 103, 66, 0.08) 52%, rgba(130, 148, 123, 0.12) 100%);"></div>
+
+              <!-- Real-Time Three.js Canvas -->
+              <div id="hero-3d-wrapper" aria-label="Interactive 3D illustration representing creators and businesses collaborating">
+                <canvas id="hero-3d-canvas"></canvas>
+              </div>
+
+              <!-- Minimal Floating Studio Badges (Inspired by Reference UI Cards) -->
+              <div class="pointer-events-none absolute top-3.5 left-3.5 sm:top-5 sm:left-5 flex items-center gap-2 px-3 py-1.5 rounded-full bg-card/90 backdrop-blur-md border border-charcoal/5 shadow-sm">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span class="text-[11px] font-medium text-charcoal/80">Creators</span>
+                <span class="text-terracotta font-bold text-xs">+</span>
+                <span class="w-2 h-2 rounded-full bg-terracotta"></span>
+                <span class="text-[11px] font-medium text-charcoal/80">Businesses</span>
+              </div>
+
+              <div class="pointer-events-none absolute bottom-3.5 right-3.5 sm:bottom-4 sm:right-5 px-3 py-1 rounded-full bg-card/85 backdrop-blur-md border border-charcoal/5 text-[10px] sm:text-[11px] text-muted">
+                Drag or move cursor to explore in 3D
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. LAUNCH COUNTDOWN SECTION
+    ========================================================== -->
+    <section id="countdown-section" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 reveal-up">
+      <div class="creab-card relative overflow-hidden p-6 sm:p-10 md:p-12 lg:p-14">
+        <!-- Top Terracotta Editorial Accent Bar -->
+        <div aria-hidden="true" class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-sage via-terracotta to-sage"></div>
+
+        <!-- Decorative Soft Corner Circle -->
+        <div aria-hidden="true" class="pointer-events-none absolute -right-16 -top-16 w-48 h-48 rounded-full bg-terracotta/[0.06]"></div>
+        <div aria-hidden="true" class="pointer-events-none absolute -left-16 -bottom-16 w-48 h-48 rounded-full bg-sage/[0.08]"></div>
+
+        <div class="relative z-10 flex flex-col items-center text-center">
+          <!-- Heading -->
+          <span class="inline-block px-4 py-1.5 rounded-full bg-terracotta/10 text-terracotta font-sans font-semibold text-[11px] sm:text-xs tracking-[0.2em] uppercase mb-3 sm:mb-4">
+            OUR OFFICIAL LAUNCH
+          </span>
+
+          <!-- Prominent Launch Date Display -->
+          <h2 class="font-serif font-bold text-charcoal text-2xl sm:text-4xl md:text-[2.75rem] tracking-tight mb-7 sm:mb-10">
+            17 DECEMBER 2026
+          </h2>
+
+          <!-- Four Large 3D Flip-Clock Inspired Countdown Units -->
+          <div class="grid grid-cols-4 gap-2.5 sm:gap-5 md:gap-7 w-full max-w-3xl mb-7 sm:mb-9">
+            <!-- DAYS -->
+            <div class="flex flex-col items-center">
+              <div class="flip-unit w-full py-4 sm:py-6 md:py-7 px-1 sm:px-3 flex items-center justify-center">
+                <span class="flip-hinge-left"></span>
+                <span class="flip-hinge-right"></span>
+                <span id="cd-days" class="digit-value font-serif font-bold text-charcoal text-2xl sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-none tabular-nums">00</span>
+              </div>
+              <span class="mt-2.5 sm:mt-3 font-sans font-semibold text-[10px] sm:text-xs tracking-[0.16em] uppercase text-muted">
+                DAYS
+              </span>
+            </div>
+
+            <!-- HOURS -->
+            <div class="flex flex-col items-center">
+              <div class="flip-unit w-full py-4 sm:py-6 md:py-7 px-1 sm:px-3 flex items-center justify-center">
+                <span class="flip-hinge-left"></span>
+                <span class="flip-hinge-right"></span>
+                <span id="cd-hours" class="digit-value font-serif font-bold text-charcoal text-2xl sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-none tabular-nums">00</span>
+              </div>
+              <span class="mt-2.5 sm:mt-3 font-sans font-semibold text-[10px] sm:text-xs tracking-[0.16em] uppercase text-muted">
+                HOURS
+              </span>
+            </div>
+
+            <!-- MINUTES -->
+            <div class="flex flex-col items-center">
+              <div class="flip-unit w-full py-4 sm:py-6 md:py-7 px-1 sm:px-3 flex items-center justify-center">
+                <span class="flip-hinge-left"></span>
+                <span class="flip-hinge-right"></span>
+                <span id="cd-minutes" class="digit-value font-serif font-bold text-charcoal text-2xl sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-none tabular-nums">00</span>
+              </div>
+              <span class="mt-2.5 sm:mt-3 font-sans font-semibold text-[10px] sm:text-xs tracking-[0.16em] uppercase text-muted">
+                MINUTES
+              </span>
+            </div>
+
+            <!-- SECONDS -->
+            <div class="flex flex-col items-center">
+              <div class="flip-unit w-full py-4 sm:py-6 md:py-7 px-1 sm:px-3 flex items-center justify-center border-terracotta/25">
+                <span class="flip-hinge-left"></span>
+                <span class="flip-hinge-right"></span>
+                <span id="cd-seconds" class="digit-value font-serif font-bold text-terracotta text-2xl sm:text-4xl md:text-5xl lg:text-[3.4rem] leading-none tabular-nums">00</span>
+              </div>
+              <span class="mt-2.5 sm:mt-3 font-sans font-semibold text-[10px] sm:text-xs tracking-[0.16em] uppercase text-terracotta/90">
+                SECONDS
+              </span>
+            </div>
+          </div>
+
+          <!-- Small Label -->
+          <div class="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-muted">
+            <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+            <p id="countdown-caption">Countdown to our planned launch</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TESTING & QUALITY ASSURANCE SECTION
+    ========================================================== -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 reveal-up">
+      <div class="creab-card p-6 sm:p-10 md:p-12">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+          <!-- Two 3D-Style Tactile Statistics Cards (7 Columns on Desktop) -->
+          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
+
+            <!-- Stat 1: 4 VERIFIED DEVELOPERS -->
+            <div class="group rounded-[24px] bg-[#FAF5EC] border border-charcoal/[0.06] p-6 sm:p-7 flex flex-col items-center text-center transition-all duration-300 hover:bg-white hover:shadow-md">
+              <!-- Tactile 3D Clay Icon: Developer Code Cube -->
+              <div class="clay-pedestal w-16 h-16 sm:w-20 sm:h-20 rounded-[22px] flex items-center justify-center mb-4">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <linearGradient id="devGradTop" x1="16" y1="10" x2="48" y2="30" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#E38B68" />
+                      <stop offset="100%" stop-color="#C96742" />
+                    </linearGradient>
+                    <linearGradient id="devGradLeft" x1="12" y1="22" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#C96742" />
+                      <stop offset="100%" stop-color="#A64B2A" />
+                    </linearGradient>
+                    <linearGradient id="devGradRight" x1="32" y1="22" x2="52" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#9DB096" />
+                      <stop offset="100%" stop-color="#76886F" />
+                    </linearGradient>
+                  </defs>
+                  <!-- 3D Isometric Engineering Cube -->
+                  <path d="M32 10L51 20.5V42.5L32 53L13 42.5V20.5L32 10Z" fill="url(#devGradTop)" />
+                  <path d="M13 20.5L32 31V53L13 42.5V20.5Z" fill="url(#devGradLeft)" />
+                  <path d="M51 20.5L32 31V53L51 42.5V20.5Z" fill="url(#devGradRight)" />
+                  <!-- Crisp Code Brackets & Check Accent -->
+                  <path d="M27 18.5L23.5 20.5L27 22.5M37 18.5L40.5 20.5L37 22.5M33.2 17.5L30.8 23.5" stroke="#FFFDF8" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="43.5" cy="36" r="4.5" fill="#FFFDF8" />
+                  <path d="M41.7 36L43 37.3L45.5 34.8" stroke="#C96742" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <div class="font-serif font-bold text-charcoal text-4xl sm:text-5xl leading-none mb-2">
+                4
+              </div>
+              <div class="font-sans font-semibold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-terracotta">
+                VERIFIED DEVELOPERS
+              </div>
+            </div>
+
+            <!-- Stat 2: 400+ TESTERS -->
+            <div class="group rounded-[24px] bg-[#FAF5EC] border border-charcoal/[0.06] p-6 sm:p-7 flex flex-col items-center text-center transition-all duration-300 hover:bg-white hover:shadow-md">
+              <!-- Tactile 3D Clay Icon: Community Testers & QA Shield -->
+              <div class="clay-pedestal w-16 h-16 sm:w-20 sm:h-20 rounded-[22px] flex items-center justify-center mb-4">
+                <svg class="w-10 h-10 sm:w-12 sm:h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <defs>
+                    <radialGradient id="sageFigure" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#A5B79E" />
+                      <stop offset="100%" stop-color="#76886F" />
+                    </radialGradient>
+                    <radialGradient id="terraFigure" cx="35%" cy="30%" r="70%">
+                      <stop offset="0%" stop-color="#E38B68" />
+                      <stop offset="100%" stop-color="#C96742" />
+                    </radialGradient>
+                  </defs>
+                  <!-- Soft 3D Clay Figures (Inspired by Reference 'Team up' Icon) -->
+                  <circle cx="24" cy="23" r="6.5" fill="url(#sageFigure)" />
+                  <path d="M13 43C13 36.9 17.9 32 24 32C30.1 32 35 36.9 35 43V46C35 47.7 33.7 49 32 49H16C14.3 49 13 47.7 13 46V43Z" fill="url(#sageFigure)" />
+                  <circle cx="40" cy="25" r="5.8" fill="url(#terraFigure)" />
+                  <path d="M30 44C30 38.5 34.5 34 40 34C45.5 34 50 38.5 50 44V46.5C50 47.9 48.9 49 47.5 49H32.5C31.1 49 30 47.9 30 46.5V44Z" fill="url(#terraFigure)" />
+                  <!-- QA Verification Badge -->
+                  <circle cx="46" cy="17" r="7" fill="#FFFDF8" stroke="#82947B" stroke-width="1.8" />
+                  <path d="M43.3 17L45.2 18.9L49 15.1" stroke="#82947B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </div>
+
+              <div class="font-serif font-bold text-charcoal text-4xl sm:text-5xl leading-none mb-2">
+                400+
+              </div>
+              <div class="font-sans font-semibold text-xs sm:text-[13px] tracking-[0.14em] uppercase text-sage">
+                TESTERS
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Supporting Editorial Copy (5 Columns on Desktop) -->
+          <div class="lg:col-span-5 text-center lg:text-left flex flex-col items-center lg:items-start">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/15 text-charcoal/85 text-[11px] font-semibold tracking-[0.14em] uppercase mb-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-sage"></span>
+              <span>Quality &amp; Reliability</span>
+            </div>
+
+            <h3 class="font-serif font-bold text-charcoal text-xl sm:text-2xl leading-snug mb-3">
+              Rigorous Pre-Launch Verification
+            </h3>
+
+            <p class="font-sans text-sm sm:text-[15px] text-muted leading-relaxed">
+              Before launch, Creab India will undergo extensive testing by our verified developer team and 400+ testers to ensure a smooth and reliable experience.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         4. LAUNCH STATUS NOTICE
+    ========================================================== -->
+    <section class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 reveal-up">
+      <div class="creab-card relative overflow-hidden p-6 sm:p-10 md:p-11 bg-gradient-to-br from-[#FFFDF8] via-[#FFFDF8] to-[#FBF5EB]">
+        <!-- Subtle Left Accent Strip -->
+        <div aria-hidden="true" class="hidden sm:block absolute top-6 bottom-6 left-0 w-1.5 rounded-r-full bg-terracotta"></div>
+
+        <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-7">
+          <!-- Tactile 3D Shield / Quality Care Icon -->
+          <div class="clay-pedestal shrink-0 w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center mx-auto sm:mx-0">
+            <svg class="w-8 h-8 sm:w-9 sm:h-9" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="shield3D" x1="10" y1="6" x2="38" y2="42" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#E38B68" />
+                  <stop offset="100%" stop-color="#C96742" />
+                </linearGradient>
+              </defs>
+              <path d="M24 5L39 11.2V22.8C39 32.9 32.6 41.8 24 44.5C15.4 41.8 9 32.9 9 22.8V11.2L24 5Z" fill="url(#shield3D)" />
+              <path d="M18.5 24.5L22.2 28.2L30 20.2" stroke="#FFFDF8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+
+          <div class="text-center sm:text-left">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-terracotta/10 text-terracotta text-[11px] font-semibold tracking-[0.14em] uppercase mb-2.5">
+              Official Launch Notice
+            </div>
+
+            <h2 class="font-serif font-bold text-charcoal text-2xl sm:text-[1.75rem] leading-tight mb-3">
+              Built with Care. Tested Before Launch.
+            </h2>
+
+            <p class="font-sans text-sm sm:text-[15.5px] text-muted leading-relaxed">
+              Our planned launch date is 17 December 2026. We are working hard to make everything ready. If testing is successful and no critical issues are found, we will launch on the scheduled date. If any bugs or technical issues are discovered, the launch may be delayed to ensure the best possible experience.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         5. CONTACT SECTION
+    ========================================================== -->
+    <section id="contact-section" class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 sm:pt-10 sm:pb-24 reveal-up">
+      <div class="creab-card p-7 sm:p-11 md:p-14 text-center relative overflow-hidden">
+        <!-- Soft Sage Accent Corner -->
+        <div aria-hidden="true" class="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-72 h-36 rounded-full bg-sage/10 blur-2xl"></div>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-sage/15 text-charcoal/80 text-[11px] font-semibold tracking-[0.16em] uppercase mb-3">
+            Support &amp; Enquiries
+          </span>
+
+          <h2 class="font-serif font-bold text-charcoal text-2xl sm:text-4xl tracking-tight mb-3">
+            Have a Question?
+          </h2>
+
+          <p class="font-sans text-sm sm:text-base text-muted max-w-md leading-relaxed mb-6">
+            For any enquiry or assistance, feel free to contact our support team.
+          </p>
+
+          <!-- Email Pill with One-Click Copy -->
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-[#FAF5EC] border border-charcoal/10 mb-7">
+            <svg class="w-4 h-4 text-terracotta shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+            </svg>
+            <a href="mailto:support@creab.in" class="font-sans font-medium text-sm sm:text-base text-charcoal hover:text-terracotta transition-colors">
+              support@creab.in
+            </a>
+            <button
+              type="button"
+              id="copy-email-btn"
+              title="Copy email address"
+              class="ml-1 px-2.5 py-1 rounded-full bg-card hover:bg-terracotta hover:text-card text-[11px] font-medium text-muted border border-charcoal/10 transition-colors cursor-pointer">
+              Copy
+            </button>
+          </div>
+
+          <!-- Primary Rounded Contact Button -->
+          <div>
+            <a href="mailto:support@creab.in?subject=Enquiry%20—%20CREAB%20INDIA"
+               class="group inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-terracotta hover:bg-terracotta-dark text-card font-sans font-medium text-sm sm:text-base shadow-md hover:shadow-xl transition-all duration-300 active:scale-[0.98]">
+              <span>Contact Support</span>
+              <span class="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       6. FOOTER
+  ========================================================== -->
+  <footer class="w-full border-t border-charcoal/[0.08] bg-[#EFE8DC]/70 backdrop-blur-sm py-10 sm:py-12 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto flex flex-col items-center text-center">
+      <!-- Official Creab India Logo -->
+      <a href="#" aria-label="CREAB INDIA" class="logo-medallion inline-flex items-center justify-center px-5 py-2.5 rounded-2xl mb-4">
+        <img
+          src="1000017309.png"
+          alt="Creab India Official Logo"
+          class="h-10 sm:h-12 w-auto object-contain select-none"
+          onerror="this.onerror=null; this.src='https://placehold.co/220x76/0B0B0B/FFFDF8?text=Creab+INDIA';"
+        />
+      </a>
+
+      <!-- Small Tagline -->
+      <p class="font-serif italic text-base sm:text-lg text-charcoal/90 mb-2">
+        Creating Opportunities. Connecting Creators.
+      </p>
+
+      <!-- Copyright Text -->
+      <p class="font-sans text-xs sm:text-sm text-muted">
+        © 2026 Creab India. All Rights Reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Subtle Toast Notification for Email Copy -->
+  <div id="toast-notification"
+       role="status"
+       aria-live="polite"
+       class="fixed bottom-6 left-1/2 -translate-x-1/2 translate-y-16 opacity-0 pointer-events-none z-50 px-5 py-3 rounded-full bg-charcoal text-card text-xs sm:text-sm font-medium shadow-xl flex items-center gap-2 transition-all duration-300">
+    <span class="w-2 h-2 rounded-full bg-sage"></span>
+    <span>Copied <strong>support@creab.in</strong> to clipboard</span>
+  </div>
+
+  <!-- =========================================================
+       INTERACTIVE SCRIPTS:
+       1. Live Countdown to 17 December 2026
+       2. Three.js 3D Creator & Business Collaboration Sculpture
+       3. Scroll Reveal, Parallax & Clipboard Helper
+  ========================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------------------------------------------------
+         1. REAL-TIME COUNTDOWN TO 17 DECEMBER 2026
+      --------------------------------------------------------- */
+      const targetDate = new Date('2026-12-17T00:00:00+05:30').getTime();
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+      const elCaption = document.getElementById('countdown-caption');
+
+      const prevValues = { days: null, hours: null, minutes: null, seconds: null };
+
+      function updateDigit(el, key, value) {
+        const formatted = String(value).padStart(2, '0');
+        if (prevValues[key] !== formatted) {
+          el.textContent = formatted;
+          el.classList.remove('digit-flip');
+          void el.offsetWidth; // Trigger reflow for smooth flip animation
+          el.classList.add('digit-flip');
+          prevValues[key] = formatted;
+        }
+      }
+
+      function tickCountdown() {
+        const now = Date.now();
+        const distance = targetDate - now;
+
+        if (distance <= 0) {
+          updateDigit(elDays, 'days', 0);
+          updateDigit(elHours, 'hours', 0);
+          updateDigit(elMinutes, 'minutes', 0);
+          updateDigit(elSeconds, 'seconds', 0);
+          if (elCaption) {
+            elCaption.textContent = 'Launch day has arrived';
+          }
+          return;
+        }
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        updateDigit(elDays, 'days', days);
+        updateDigit(elHours, 'hours', hours);
+        updateDigit(elMinutes, 'minutes', minutes);
+        updateDigit(elSeconds, 'seconds', seconds);
+      }
+
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      /* ---------------------------------------------------------
+         2. CLIPBOARD COPY HELPER (iFrame Safe)
+      --------------------------------------------------------- */
+      const copyBtn = document.getElementById('copy-email-btn');
+      const toast = document.getElementById('toast-notification');
+      let toastTimer = null;
+
+      function showToast() {
+        if (!toast) return;
+        toast.classList.remove('translate-y-16', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.add('translate-y-16', 'opacity-0');
+          toast.classList.remove('translate-y-0', 'opacity-100');
+        }, 2600);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          const email = 'support@creab.in';
+          const tempInput = document.createElement('input');
+          tempInput.value = email;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          try {
+            document.execCommand('copy');
+            showToast();
+          } catch (err) {
+            // Fallback silent
+          }
+          document.body.removeChild(tempInput);
+        });
+      }
+
+      /* ---------------------------------------------------------
+         3. INTERSECTION OBSERVER FOR SCROLL REVEALS & PARALLAX
+      --------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal-up');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      // Subtle Scroll Parallax on Pastel Blobs
+      const blob1 = document.getElementById('parallax-blob-1');
+      const blob2 = document.getElementById('parallax-blob-2');
+      const blob3 = document.getElementById('parallax-blob-3');
+
+      window.addEventListener(
+        'scroll',
+        () => {
+          const y = window.scrollY || window.pageYOffset;
+          if (blob1) blob1.style.transform = `translate3d(0, ${y * 0.08}px, 0)`;
+          if (blob2) blob2.style.transform = `translate3d(0, ${-y * 0.06}px, 0)`;
+          if (blob3) blob3.style.transform = `translate3d(0, ${y * 0.05}px, 0)`;
+        },
+        { passive: true }
+      );
+
+      /* ---------------------------------------------------------
+         4. THREE.JS 3D CREATOR & BUSINESS COLLABORATION SCENE
+      --------------------------------------------------------- */
+      function initHero3D() {
+        const wrapper = document.getElementById('hero-3d-wrapper');
+        const canvas = document.getElementById('hero-3d-canvas');
+        if (!wrapper || !canvas || typeof THREE === 'undefined') return;
+
+        const scene = new THREE.Scene();
+
+        const width = wrapper.clientWidth || 500;
+        const height = wrapper.clientHeight || 400;
+        const camera = new THREE.PerspectiveCamera(38, width / height, 0.1, 100);
+        camera.position.set(0, 0.4, 8.2);
+
+        const renderer = new THREE.WebGLRenderer({
+          canvas: canvas,
+          alpha: true,
+          antialias: true,
+          powerPreference: 'high-performance'
+        });
+        renderer.setSize(width, height);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.outputEncoding = THREE.sRGBEncoding;
+
+        // Warm Editorial Studio Lighting
+        const hemiLight = new THREE.HemisphereLight(0xFFFDF8, 0xD9CCBA, 1.05);
+        hemiLight.position.set(0, 8, 0);
+        scene.add(hemiLight);
+
+        const keyLight = new THREE.DirectionalLight(0xFFF8EE, 1.15);
+        keyLight.position.set(5, 7, 6);
+        keyLight.castShadow = true;
+        keyLight.shadow.mapSize.width = 1024;
+        keyLight.shadow.mapSize.height = 1024;
+        scene.add(keyLight);
+
+        const rimLight = new THREE.DirectionalLight(0xC96742, 0.45);
+        rimLight.position.set(-6, -2, 4);
+        scene.add(rimLight);
+
+        // Tactile Clay / Matte Materials matching Creab India Palette
+        const matTerracotta = new THREE.MeshStandardMaterial({
+          color: 0xC96742,
+          roughness: 0.38,
+          metalness: 0.06
+        });
+
+        const matTerracottaSoft = new THREE.MeshStandardMaterial({
+          color: 0xDF8461,
+          roughness: 0.42,
+          metalness: 0.04
+        });
+
+        const matSage = new THREE.MeshStandardMaterial({
+          color: 0x82947B,
+          roughness: 0.42,
+          metalness: 0.05
+        });
+
+        const matCreamCard = new THREE.MeshStandardMaterial({
+          color: 0xFFFDF8,
+          roughness: 0.3,
+          metalness: 0.04
+        });
+
+        const matCharcoal = new THREE.MeshStandardMaterial({
+          color: 0x302B27,
+          roughness: 0.35,
+          metalness: 0.15
+        });
+
+        const matWarmGold = new THREE.MeshStandardMaterial({
+          color: 0xE2A856,
+          roughness: 0.28,
+          metalness: 0.25
+        });
+
+        // Master Interactive Sculpture Group
+        const sculpture = new THREE.Group();
+        scene.add(sculpture);
+
+        // Helper to create rounded box geometry
+        function createRoundedBox(w, h, d, r) {
+          const shape = new THREE.Shape();
+          const x = -w / 2;
+          const y = -h / 2;
+          shape.moveTo(x + r, y);
+          shape.lineTo(x + w - r, y);
+          shape.quadraticCurveTo(x + w, y, x + w, y + r);
+          shape.lineTo(x + w, y + h - r);
+          shape.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          shape.lineTo(x + r, y + h);
+          shape.quadraticCurveTo(x, y + h, x, y + h - r);
+          shape.lineTo(x, y + r);
+          shape.quadraticCurveTo(x, y, x + r, y);
+
+          const extrudeSettings = {
+            depth: d,
+            bevelEnabled: true,
+            bevelSegments: 4,
+            steps: 1,
+            bevelSize: r * 0.35,
+            bevelThickness: r * 0.35
+          };
+          const geo = new THREE.ExtrudeGeometry(shape, extrudeSettings);
+          geo.center();
+          return geo;
+        }
+
+        // A. Central Editorial Studio Workspace Tablet / Canvas Card
+        const mainBoardGroup = new THREE.Group();
+        const boardMesh = new THREE.Mesh(createRoundedBox(2.5, 1.75, 0.14, 0.18), matCreamCard);
+        boardMesh.castShadow = true;
+        boardMesh.receiveShadow = true;
+        mainBoardGroup.add(boardMesh);
+
+        // Inner Terracotta Media Frame on Tablet
+        const innerPanel = new THREE.Mesh(createRoundedBox(1.25, 1.15, 0.06, 0.12), matTerracotta);
+        innerPanel.position.set(-0.42, 0.04, 0.09);
+        mainBoardGroup.add(innerPanel);
+
+        // Creator Play Prism inside Terracotta Frame
+        const playShape = new THREE.Shape();
+        playShape.moveTo(-0.16, -0.2);
+        playShape.lineTo(0.22, 0);
+        playShape.lineTo(-0.16, 0.2);
+        playShape.closePath();
+        const playGeo = new THREE.ExtrudeGeometry(playShape, {
+          depth: 0.06,
+          bevelEnabled: true,
+          bevelSegments: 3,
+          bevelSize: 0.02,
+          bevelThickness: 0.02
+        });
+        playGeo.center();
+        const playMesh = new THREE.Mesh(playGeo, matCreamCard);
+        playMesh.position.set(-0.4, 0.04, 0.15);
+        mainBoardGroup.add(playMesh);
+
+        // Business Strategy Bars on Right Side of Tablet
+        const bar1 = new THREE.Mesh(createRoundedBox(0.72, 0.16, 0.05, 0.05), matSage);
+        bar1.position.set(0.66, 0.34, 0.09);
+        mainBoardGroup.add(bar1);
+
+        const bar2 = new THREE.Mesh(createRoundedBox(0.56, 0.14, 0.05, 0.05), matCharcoal);
+        bar2.position.set(0.58, 0.05, 0.09);
+        mainBoardGroup.add(bar2);
+
+        const bar3 = new THREE.Mesh(createRoundedBox(0.68, 0.24, 0.05, 0.06), matTerracottaSoft);
+        bar3.position.set(0.64, -0.32, 0.09);
+        mainBoardGroup.add(bar3);
+
+        mainBoardGroup.rotation.set(-0.08, 0.14, 0.03);
+        sculpture.add(mainBoardGroup);
+
+        // B. Orbiting Collaboration Ring (Connecting Creators & Businesses)
+        const ringGeo = new THREE.TorusGeometry(2.35, 0.032, 16, 96);
+        const orbitRing = new THREE.Mesh(ringGeo, matSage);
+        orbitRing.rotation.set(1.18, 0.28, 0.15);
+        sculpture.add(orbitRing);
+
+        const ringGeo2 = new THREE.TorusGeometry(1.95, 0.022, 14, 80);
+        const orbitRing2 = new THREE.Mesh(ringGeo2, matTerracottaSoft);
+        orbitRing2.rotation.set(-1.12, -0.35, 0.2);
+        sculpture.add(orbitRing2);
+
+        // C. Floating Creator Camera / Lens Module (Top Left)
+        const creatorNode = new THREE.Group();
+        const camBody = new THREE.Mesh(createRoundedBox(0.86, 0.62, 0.36, 0.12), matTerracotta);
+        camBody.castShadow = true;
+        creatorNode.add(camBody);
+
+        const camLens = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.22, 0.22, 28), matCharcoal);
+        camLens.rotation.x = Math.PI / 2;
+        camLens.position.z = 0.22;
+        creatorNode.add(camLens);
+
+        const lensGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.24, 24), matCreamCard);
+        lensGlass.rotation.x = Math.PI / 2;
+        lensGlass.position.z = 0.23;
+        creatorNode.add(lensGlass);
+
+        creatorNode.position.set(-1.85, 1.05, 0.65);
+        creatorNode.rotation.set(0.15, 0.42, -0.12);
+        sculpture.add(creatorNode);
+
+        // D. Floating Business Growth / Briefcase Block (Bottom Right)
+        const businessNode = new THREE.Group();
+        const briefBody = new THREE.Mesh(createRoundedBox(0.9, 0.64, 0.34, 0.12), matSage);
+        briefBody.castShadow = true;
+        businessNode.add(briefBody);
+
+        const briefClasp = new THREE.Mesh(createRoundedBox(0.22, 0.16, 0.08, 0.04), matWarmGold);
+        briefClasp.position.set(0, 0.02, 0.2);
+        businessNode.add(briefClasp);
+
+        const briefHandle = new THREE.Mesh(new THREE.TorusGeometry(0.16, 0.035, 12, 24, Math.PI), matCharcoal);
+        briefHandle.position.set(0, 0.34, 0);
+        businessNode.add(briefHandle);
+
+        businessNode.position.set(1.85, -0.95, 0.72);
+        businessNode.rotation.set(-0.12, -0.38, 0.1);
+        sculpture.add(businessNode);
+
+        // E. Floating Tactile Clay Accents (Growth Spheres & Connection Nodes)
+        const floatSphere1 = new THREE.Mesh(new THREE.SphereGeometry(0.24, 28, 28), matWarmGold);
+        floatSphere1.position.set(1.72, 1.18, -0.35);
+        sculpture.add(floatSphere1);
+
+        const floatSphere2 = new THREE.Mesh(new THREE.SphereGeometry(0.2, 28, 28), matTerracotta);
+        floatSphere2.position.set(-1.75, -1.08, -0.25);
+        sculpture.add(floatSphere2);
+
+        const floatPill = new THREE.Mesh(createRoundedBox(0.55, 0.26, 0.18, 0.09), matCreamCard);
+        floatPill.position.set(0.15, 1.52, -0.4);
+        floatPill.rotation.z = -0.15;
+        sculpture.add(floatPill);
+
+        // Interactive Pointer / Touch Drag Rotation
+        let isDragging = false;
+        let prevX = 0;
+        let prevY = 0;
+        let targetRotY = 0;
+        let targetRotX = 0;
+
+        wrapper.addEventListener('pointerdown', (e) => {
+          isDragging = true;
+          prevX = e.clientX;
+          prevY = e.clientY;
+        });
+
+        window.addEventListener('pointermove', (e) => {
+          if (isDragging) {
+            const dx = e.clientX - prevX;
+            const dy = e.clientY - prevY;
+            targetRotY += dx * 0.0065;
+            targetRotX += dy * 0.0045;
+            targetRotX = Math.max(-0.45, Math.min(0.45, targetRotX));
+            prevX = e.clientX;
+            prevY = e.clientY;
+          } else {
+            const rect = wrapper.getBoundingClientRect();
+            const normX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+            const normY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+            if (Math.abs(normX) <= 1.4 && Math.abs(normY) <= 1.4) {
+              targetRotY = normX * 0.28;
+              targetRotX = normY * 0.16;
+            }
+          }
+        });
+
+        window.addEventListener('pointerup', () => {
+          isDragging = false;
+        });
+
+        // Responsive Resize Handler
+        function handleResize() {
+          if (!wrapper) return;
+          const w = wrapper.clientWidth;
+          const h = wrapper.clientHeight;
+          if (w === 0 || h === 0) return;
+          camera.aspect = w / h;
+          camera.updateProjectionMatrix();
+          renderer.setSize(w, h);
+          // Adjust scale slightly on narrow mobile screens
+          const scale = w < 380 ? 0.86 : 1;
+          sculpture.scale.set(scale, scale, scale);
+        }
+
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        // Smooth Animation Loop
+        const clock = new THREE.Clock();
+        function animate() {
+          requestAnimationFrame(animate);
+          const t = clock.getElapsedTime();
+
+          // Smooth damping toward target interaction angles + gentle idle sway
+          const idleY = Math.sin(t * 0.65) * 0.12;
+          const idleX = Math.cos(t * 0.5) * 0.05;
+          sculpture.rotation.y += ((targetRotY + idleY) - sculpture.rotation.y) * 0.06;
+          sculpture.rotation.x += ((targetRotX + idleX) - sculpture.rotation.x) * 0.06;
+
+          // Gentle independent floating motion for studio elements
+          mainBoardGroup.position.y = Math.sin(t * 1.1) * 0.08;
+          creatorNode.position.y = 1.05 + Math.sin(t * 1.35 + 0.8) * 0.12;
+          creatorNode.rotation.z = -0.12 + Math.cos(t * 1.1) * 0.05;
+
+          businessNode.position.y = -0.95 + Math.cos(t * 1.25 + 0.4) * 0.12;
+          businessNode.rotation.z = 0.1 + Math.sin(t * 1.0) * 0.05;
+
+          floatSphere1.position.y = 1.18 + Math.sin(t * 1.6) * 0.14;
+          floatSphere2.position.y = -1.08 + Math.cos(t * 1.5) * 0.14;
+          floatPill.position.y = 1.52 + Math.sin(t * 1.2 + 1.4) * 0.1;
+
+          orbitRing.rotation.z += 0.003;
+          orbitRing2.rotation.z -= 0.0025;
+
+          renderer.render(scene, camera);
+        }
+
+        animate();
+      }
+
+      window.addEventListener('load', initHero3D);
+    })();
+  </script>
+</body>
+</html>
